@@ -33,6 +33,17 @@ namespace EF_Core_03.Configurations
                    .HasForeignKey(c => c.CategoryId)
                    .IsRequired()
                    .OnDelete(DeleteBehavior.Restrict);
+
+            #region Data Seeding
+            builder.HasData(
+                new Courses() { Id = 1, Title = "EF Core Mastery", Description = "Deep dive into EF Core", Price = 500m, Level = CourseLevel.Intermediate, IsPublished = true, PublishedDate = new DateTime(2025, 2, 1), InstructorId = 1, CategoryId = 5 },
+                new Courses() { Id = 2, Title = "ASP.NET Core Web API", Description = "REST APIs", Price = 750m, Level = CourseLevel.Advanced, IsPublished = true, PublishedDate = new DateTime(2025, 3, 1), InstructorId = 1, CategoryId = 4 },
+                new Courses() { Id = 3, Title = "C# Basics", Description = "Start from zero", Price = 250m, Level = CourseLevel.Beginner, IsPublished = true, PublishedDate = new DateTime(2025, 4, 1), InstructorId = 2, CategoryId = 1 },
+                new Courses() { Id = 4, Title = "SQL Server Tuning", Description = "Indexing & queries", Price = 600m, Level = CourseLevel.Advanced, IsPublished = true, PublishedDate = new DateTime(2025, 5, 1), InstructorId = 2, CategoryId = 5 },
+                new Courses() { Id = 5, Title = "React for Beginners", Description = null, Price = 300m, Level = CourseLevel.Beginner, IsPublished = false, PublishedDate = null, InstructorId = 3, CategoryId = 6 },
+                new Courses() { Id = 6, Title = "Clean Architecture", Description = "Enterprise patterns", Price = 900m, Level = CourseLevel.Intermediate, IsPublished = false, PublishedDate = null, InstructorId = 3, CategoryId = 4 }
+            );
+            #endregion
         }
     }
 }

@@ -47,6 +47,49 @@ namespace EF_Core_03.Migrations
                     b.HasIndex("ParentCategoryId");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "Software Development",
+                            Name = "Programming"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "Server-Side",
+                            Name = "Backend",
+                            ParentCategoryId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Client-Side",
+                            Name = "Frontend",
+                            ParentCategoryId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = ".NET APIs",
+                            Name = "ASP.NET Core",
+                            ParentCategoryId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Description = "SQL & EF Core",
+                            Name = "Databases",
+                            ParentCategoryId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Description = "UI Library",
+                            Name = "React",
+                            ParentCategoryId = 3
+                        });
                 });
 
             modelBuilder.Entity("EF_Core_03.Models.Courses", b =>
@@ -92,6 +135,77 @@ namespace EF_Core_03.Migrations
                     b.HasIndex("InstructorId");
 
                     b.ToTable("Courses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CategoryId = 5,
+                            Description = "Deep dive into EF Core",
+                            InstructorId = 1,
+                            IsPublished = true,
+                            Level = 1,
+                            Price = 500m,
+                            PublishedDate = new DateTime(2025, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "EF Core Mastery"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CategoryId = 4,
+                            Description = "REST APIs",
+                            InstructorId = 1,
+                            IsPublished = true,
+                            Level = 2,
+                            Price = 750m,
+                            PublishedDate = new DateTime(2025, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "ASP.NET Core Web API"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CategoryId = 1,
+                            Description = "Start from zero",
+                            InstructorId = 2,
+                            IsPublished = true,
+                            Level = 0,
+                            Price = 250m,
+                            PublishedDate = new DateTime(2025, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "C# Basics"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CategoryId = 5,
+                            Description = "Indexing & queries",
+                            InstructorId = 2,
+                            IsPublished = true,
+                            Level = 2,
+                            Price = 600m,
+                            PublishedDate = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "SQL Server Tuning"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CategoryId = 6,
+                            InstructorId = 3,
+                            IsPublished = false,
+                            Level = 0,
+                            Price = 300m,
+                            Title = "React for Beginners"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CategoryId = 4,
+                            Description = "Enterprise patterns",
+                            InstructorId = 3,
+                            IsPublished = false,
+                            Level = 1,
+                            Price = 900m,
+                            Title = "Clean Architecture"
+                        });
                 });
 
             modelBuilder.Entity("EF_Core_03.Models.Enrollments", b =>
@@ -150,6 +264,31 @@ namespace EF_Core_03.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Instructors");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Bio = "Senior .NET Architect",
+                            Email = "ahmed@platform.com",
+                            FullName = "Ahmed Ali",
+                            JoinedDate = new DateTime(2025, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Bio = "Database Specialist",
+                            Email = "sara@platform.com",
+                            FullName = "Sara Hassan",
+                            JoinedDate = new DateTime(2025, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Email = "omar@platform.com",
+                            FullName = "Omar Khaled",
+                            JoinedDate = new DateTime(2025, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("EF_Core_03.Models.Students", b =>
